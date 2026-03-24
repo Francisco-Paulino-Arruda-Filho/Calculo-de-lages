@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Laje</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #1e1e2f;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            background: #292944;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .resultado p {
+            margin: 5px 0;
+        }
+
+        .highlight {
+            color: #00ffcc;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Calculadora de Laje </h1>
+
+        <form method="POST">
+            <label>a (m):</label>
+            <input type="number" step="any" name="a" required>
+
+            <label>b (m):</label>
+            <input type="number" step="any" name="b" required>
+
+            <label>h (m):</label>
+            <input type="number" step="any" name="h" required>
+
+            <label>P (kN/m²):</label>
+            <input type="number" step="any" name="p" required>
+
+            <label>Módulo de Elasticidade:</label>
+            <input type="number" step="any" name="e" required>
+
+            <label>Coeficiente de Poisson:</label>
+            <input type="number" step="any" name="v" required>
+
+            <button type="submit">Calcular </button>
+        </form>
+
+        {% if resultado %}
+        <div class="resultado">
+            <h2>Resultados:</h2>
+            <p>Flecha (w): <span class="highlight">{{ resultado.w }}</span> m</p>
+            <p>Mx: <span class="highlight">{{ resultado.Mx }}</span> kN·m/m</p>
+            <p>My: <span class="highlight">{{ resultado.My }}</span> kN·m/m</p>
+            <p>Mxy: <span class="highlight">{{ resultado.Mxy }}</span> kN·m/m</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
